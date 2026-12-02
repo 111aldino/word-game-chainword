@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CHAINWORD — chain words against the clock</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<main id="app">
+  <!-- START / HOW TO PLAY -->
+  <section id="screen-start" class="screen">
+    <h1 class="logo">CHAIN<span>WORD</span></h1>
+    <p class="tagline">Chain words. Beat the clock. Don't let your letters die.</p>
+    <div class="howto">
+      <h2>How to play</h2>
+      <ol>
+        <li><b>Build a word</b> from your 7-letter rack. Type it, or click tiles. Press <b>Enter</b> to play it. Minimum 3 letters.</li>
+        <li><b>Chain rule:</b> every next word must <b>start with the last letter</b> of the word before it. <span class="ex">CAT → TREE → EGG…</span></li>
+        <li><b>Score:</b> longer words + longer chains = more points. Used letters are replaced with fresh ones.</li>
+      </ol>
+      <h2>The twists</h2>
+      <ul>
+        <li>⭐ <b>Wild vowel:</b> every 3rd word you play, one tile turns gold — it counts as <b>any vowel</b> (A E I O U).</li>
+        <li>⏳ <b>Aging letters:</b> tiles you ignore fade, then <b>expire and vanish</b>. Keep the pace up!</li>
+        <li>⏱ <b>90 seconds</b> per round. How long a chain can you build?</li>
+        <li>🔀 <b>No moves?</b> If no word fits your rack + chain letter, the rack reshuffles free — you're never stuck.</li>
+      </ul>
+      <p class="controls">Controls: <b>type letters</b> or <b>click tiles</b> · <b>Enter</b> = play word · <b>Backspace</b> = undo letter · <b>Esc</b> = clear</p>
+    </div>
+    <button id="btn-start" class="big-btn">▶ &nbsp;START — 90 SECONDS</button>
+  </section>
+
+  <!-- PLAY -->
+  <section id="screen-play" class="screen hidden">
+    <header class="hud">
+      <div class="hud-box"><span class="hud-label">SCORE</span><span id="hud-score" class="hud-value">0</span></div>
+      <div class="hud-box wide"><span class="hud-label">TIME</span><span id="hud-time" class="hud-value">90</span>
+        <div class="timebar"><div id="timebar-fill"></div></div></div>
+      <div class="hud-box"><span class="hud-label">CHAIN</span><span id="hud-chain" class="hud-value">×0</span></div>
+      <div class="hud-box"><span class="hud-label">WORDS</span><span id="hud-words" class="hud-value">0</span></div>
+    </header>
+
+    <div id="next-letter" class="next-letter">First word: any start letter!</div>
+    <div id="chain-history" class="chain-history" aria-label="Words played"></div>
+
+    <div id="feedback" class="feedback">&nbsp;</div>
+
+    <div class="input-row">
+      <div id="word-display" class="word-display"><span class="placeholder">type or click letters…</span></div>
+      <button id="btn-play" class="play-btn">PLAY ↵</button>
+      <button id="btn-clear" class="small-btn">Clear</button>
+      <button id="btn-shuffle" class="small-btn">Shuffle</button>
+    </div>
+
+    <div id="rack" class="rack" aria-label="Letter rack"></div>
+    <p class="hint">Click a tile or type. Gold ★ = wild vowel. Faded tiles are about to expire!</p>
+  </section>
+
+  <!-- END -->
+  <section id="screen-end" class="screen hidden">
+    <h1 class="logo small">TIME'S UP!</h1>
+    <div class="final-score"><span class="hud-label">FINAL SCORE</span><span id="end-score">0</span></div>
+    <div class="stats">
+      <div class="stat"><span class="stat-num" id="end-words">0</span><span class="stat-label">words played</span></div>
+      <div class="stat"><span class="stat-num" id="end-chain">0</span><span class="stat-label">longest chain</span></div>
+      <div class="stat"><span class="stat-num" id="end-best">—</span><span class="stat-label">best word</span></div>
+    </div>
+    <div id="end-history" class="chain-history end"></div>
+    <button id="btn-again" class="big-btn">↻ &nbsp;PLAY AGAIN</button>
+  </section>
+</main>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
